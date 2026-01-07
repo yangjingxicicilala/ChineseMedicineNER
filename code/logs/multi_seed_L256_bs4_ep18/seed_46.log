@@ -1,0 +1,38 @@
+train_ner_adv_fp16.py:508: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler(enabled=(device.type == "cuda"))
+train_ner_adv_fp16.py:559: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=(device.type == "cuda")):
+[*] Using device: CUDA
+[*] 从 /root/autodl-tmp/.autodl/project-drug/user_data/model_data/processed_data.json 读取 processed_data，共 1000 条样本
+[*] Span sanity check: total_ents=524, mismatch=0
+[*] 实体类型列表: ['DISEASE', 'DISEASE_GROUP', 'DRUG', 'DRUG_DOSAGE', 'DRUG_EFFICACY', 'DRUG_GROUP', 'DRUG_INGREDIENT', 'DRUG_TASTE', 'FOOD', 'FOOD_GROUP', 'PERSON_GROUP', 'SYMPTOM', 'SYNDROME']
+[*] Train size = 800, Dev size = 200, max_len=256, epochs=18, batch_size=4, seed=46
+[*] 按 MAX_LEN 过滤 train/dev 中超出可见范围的实体 ...
+labels shape: torch.Size([4, 13, 256, 256])
+正样本数量: 40.0
+样本 id: 744
+原文前 80 字:  云南明镜亨利制药有限公司  本品为胶囊剂，内容物为黄色的粉末，味苦。  尚不明确。  12s/盒。  清热解毒。用于妇科炎症，菌痢，肠炎，呼吸道及泌尿道感染，
+批次大小: 4
+✓ 确认：这一批里确实有 span 被标成 1
+Traceback (most recent call last):
+  File "train_ner_adv_fp16.py", line 810, in <module>
+    main()
+  File "train_ner_adv_fp16.py", line 797, in main
+    train_and_eval(
+  File "train_ner_adv_fp16.py", line 619, in train_and_eval
+    scaler.step(optimizer)
+  File "/root/miniconda3/envs/drug/lib/python3.8/site-packages/torch/amp/grad_scaler.py", line 454, in step
+    retval = self._maybe_opt_step(optimizer, optimizer_state, *args, **kwargs)
+  File "/root/miniconda3/envs/drug/lib/python3.8/site-packages/torch/amp/grad_scaler.py", line 352, in _maybe_opt_step
+    retval = optimizer.step(*args, **kwargs)
+  File "/root/miniconda3/envs/drug/lib/python3.8/site-packages/torch/optim/lr_scheduler.py", line 130, in wrapper
+    return func.__get__(opt, opt.__class__)(*args, **kwargs)
+  File "/root/miniconda3/envs/drug/lib/python3.8/site-packages/torch/optim/optimizer.py", line 484, in wrapper
+    out = func(*args, **kwargs)
+  File "/root/miniconda3/envs/drug/lib/python3.8/site-packages/torch/optim/optimizer.py", line 89, in _use_grad
+    ret = func(self, *args, **kwargs)
+  File "/root/miniconda3/envs/drug/lib/python3.8/site-packages/torch/optim/adamw.py", line 216, in step
+    has_complex = self._init_group(
+  File "/root/miniconda3/envs/drug/lib/python3.8/site-packages/torch/optim/adamw.py", line 155, in _init_group
+    state["exp_avg"] = torch.zeros_like(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 23.53 GiB of which 7.62 MiB is free. Process 12896 has 2.76 GiB memory in use. Process 12893 has 2.76 GiB memory in use. Process 12894 has 2.76 GiB memory in use. Process 12895 has 2.76 GiB memory in use. Process 12892 has 2.76 GiB memory in use. Process 14843 has 2.20 GiB memory in use. Process 14841 has 2.34 GiB memory in use. Process 14844 has 1.64 GiB memory in use. Including non-PyTorch memory, this process has 1.96 GiB memory in use. Process 14842 has 1.52 GiB memory in use. Of the allocated memory 1.39 GiB is allocated by PyTorch, and 115.35 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

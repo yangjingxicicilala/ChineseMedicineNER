@@ -1,0 +1,26 @@
+train_ner_adv_fp16.py:508: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler(enabled=(device.type == "cuda"))
+train_ner_adv_fp16.py:559: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=(device.type == "cuda")):
+[*] Using device: CUDA
+[*] 从 /root/autodl-tmp/.autodl/project-drug/user_data/model_data/processed_data.json 读取 processed_data，共 1000 条样本
+[*] Span sanity check: total_ents=516, mismatch=0
+[*] 实体类型列表: ['DISEASE', 'DISEASE_GROUP', 'DRUG', 'DRUG_DOSAGE', 'DRUG_EFFICACY', 'DRUG_GROUP', 'DRUG_INGREDIENT', 'DRUG_TASTE', 'FOOD', 'FOOD_GROUP', 'PERSON_GROUP', 'SYMPTOM', 'SYNDROME']
+[*] Train size = 800, Dev size = 200, max_len=256, epochs=18, batch_size=4, seed=43
+[*] 按 MAX_LEN 过滤 train/dev 中超出可见范围的实体 ...
+labels shape: torch.Size([4, 13, 256, 256])
+正样本数量: 35.0
+样本 id: 121
+原文前 80 字:  外用，拆去外包装，将内袋物搓揉均匀，开始发热后，放在疼痛处熨敷(过热时可另垫衬布)，根据病痛随时可使用，一次1袋或数袋。  孕妇禁用。  合肥凯华制药有限公司
+批次大小: 4
+✓ 确认：这一批里确实有 span 被标成 1
+Traceback (most recent call last):
+  File "train_ner_adv_fp16.py", line 810, in <module>
+    main()
+  File "train_ner_adv_fp16.py", line 797, in main
+    train_and_eval(
+  File "train_ner_adv_fp16.py", line 614, in train_and_eval
+    fgm.attack()
+  File "train_ner_adv_fp16.py", line 131, in attack
+    self.backup[name] = param.data.clone()
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 62.00 MiB. GPU 0 has a total capacity of 23.53 GiB of which 1.62 MiB is free. Process 12896 has 2.76 GiB memory in use. Process 12893 has 2.76 GiB memory in use. Process 12894 has 2.76 GiB memory in use. Process 12895 has 2.76 GiB memory in use. Process 12892 has 2.76 GiB memory in use. Process 14843 has 2.20 GiB memory in use. Process 14841 has 2.34 GiB memory in use. Process 14844 has 1.64 GiB memory in use. Process 14845 has 1.97 GiB memory in use. Including non-PyTorch memory, this process has 1.52 GiB memory in use. Of the allocated memory 838.73 MiB is allocated by PyTorch, and 247.27 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

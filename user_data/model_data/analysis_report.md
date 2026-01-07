@@ -1,0 +1,24 @@
+# 数据分析报告
+
+## 总体统计
+- 样本总数: 1000
+
+## 文本长度统计
+- 最小长度: 17
+- 最大长度: 3036
+- 平均长度: 350.56
+
+## 实体分布
+- DISEASE: 1104
+- DISEASE_GROUP: 623
+- DRUG: 156
+- DRUG_DOSAGE: 1016
+- DRUG_EFFICACY: 3257
+- DRUG_GROUP: 14
+- DRUG_INGREDIENT: 728
+- DRUG_TASTE: 1133
+- FOOD: 71
+- FOOD_GROUP: 641
+- PERSON_GROUP: 1718
+- SYMPTOM: 6090
+- SYNDROME: 1206
